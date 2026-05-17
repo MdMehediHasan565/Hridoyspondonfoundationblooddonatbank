@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hridoye Spondon Foundation Blood Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> Hridoye Spondon Foundation
+        </div>
+        <div style="font-size: 0.9rem; font-weight: 600; color: #4b5563;">
+            <i class="fa-solid fa-shield-heart" style="color: var(--primary);"></i> Central Blood Registry
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        
+        <div class="sidebar-card">
+            <h3 style="font-weight: 700; font-size: 1.2rem; margin-bottom: 20px;">Network Activity</h3>
+            
+            <div class="stat-box">
+                <div style="width: 10px; height: 10px; background: var(--success); border-radius: 50%;" class="pulse"></div>
+                <div>
+                    <div style="font-size: 1.2rem; font-weight: 700;" id="liveUserCount">1</div>
+                    <div style="font-size: 0.75rem; opacity: 0.8;">Online Active Users</div>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <i class="fa-solid fa-users-viewfinder"></i>
+                <div>
+                    <div style="font-size: 1.2rem; font-weight: 700;" id="totalDonorCount">0</div>
+                    <div style="font-size: 0.75rem; opacity: 0.8;">Registered Verified Donors</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="premium-search-panel">
+                <div class="search-title"><i class="fa-solid fa-magnifying-glass-location"></i> Advanced Blood Query Engine</div>
+                <div class="search-grid">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Blood Group</label>
+                        <select id="searchBlood" class="form-control">
+                            <option value="">All Groups</option>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Division / Bivag</label>
+                        <select id="searchDivision" class="form-control">
+                            <option value="">All Divisions</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">District / Zila</label>
+                        <select id="searchDistrict" class="form-control" disabled>
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="searchBtn" class="btn btn-search">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search Donor
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="content-split">
+                
+                <div>
+                    <div id="authPanel" class="card">
+                        <div class="profile-nav-menu">
+                            <button type="button" class="p-nav-btn active" onclick="switchProfileTab('home')"><i class="fa-solid fa-house"></i>Home</button>
+                            <button type="button" class="p-nav-btn" onclick="switchProfileTab('profile')"><i class="fa-solid fa-user"></i>My Profile</button>
+                            <button type="button" class="p-nav-btn" onclick="switchProfileTab('emergency')"><i class="fa-solid fa-kit-medical"></i>Donated Blood</button>
+                        </div>
+                        
+                        <div id="tabHome">
+                            <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: var(--secondary);"><i class="fa-solid fa-user-plus"></i> Join as a Hero</h3>
+                            <form id="profileForm">
+                                <div class="photo-uploader">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" id="avatarPreview" class="preview-avatar" alt="Avatar">
+                                    <label for="photoFile" class="file-input-label"><i class="fa-solid fa-camera" style="font-size: 0.85rem;"></i></label>
+                                    <input type="file" id="photoFile" accept="image/*" style="display: none;">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" id="dName" class="form-control" required placeholder="Full Name">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <div style="display: flex; gap: 10px;">
+                                        <div style="flex: 1;">
+                                            <input type="number" id="dAge" class="form-control" required placeholder="Age" min="18">
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <select id="dSex" class="form-control" required>
+                                                <option value="Male">Male</option><option value="Female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <div style="display: flex; gap: 10px;">
+                                        <select id="dBlood" class="form-control" required>
+                                            <option value="">Group</option>
+                                            <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="O+">O+</option><option value="AB+">AB+</option>
+                                        </select>
+                                        <input type="number" id="dTimes" class="form-control" placeholder="Donated Times" required min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <div style="display: flex; gap: 10px;">
+                                        <select id="dDivision" class="form-control" required><option value="">Division</option></select>
+                                        <select id="dDistrict" class="form-control" required disabled><option value="">District</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <input type="tel" id="dPhone" class="form-control" placeholder="Phone Number" required style="margin-bottom: 6px;">
+                                    <input type="email" id="dEmail" class="form-control" placeholder="Email Address" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-search" style="width:100%; margin-top: 5px;">Register Account</button>
+                            </form>
+                        </div>
+
+                        <div id="tabProfile" class="hidden">
+                            <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: var(--secondary);"><i class="fa-solid fa-address-card"></i> Profile Verification</h3>
+                            <div style="text-align: center;" id="profileDashboardPlaceholder">
+                                <p style="color:#6b7280; font-size:0.9rem; padding: 20px 0;">No active account session log. Please register first inside Home Tab.</p>
+                            </div>
+                        </div>
+
+                        <div id="tabEmergency" class="hidden">
+                            <h3 style="margin-bottom: 5px; font-size: 1.1rem; color: var(--emergency); display: flex; align-items: center; gap: 8px;">
+                                <span class="emergency-blink-light"></span> Post Emergency Blood Request
+                            </h3>
+                            <form id="emergencyBloodForm">
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label class="form-label">Patient Name / Reason</label>
+                                    <input type="text" id="ePatientName" class="form-control" required placeholder="e.g. Rohima Begum">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label class="form-label">Required Blood Group</label>
+                                    <select id="eBloodGroup" class="form-control" required>
+                                        <option value="">Select Group</option>
+                                        <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="O+">O+</option><option value="AB+">AB+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label class="form-label">Location (Hospital)</label>
+                                    <input type="text" id="eLocation" class="form-control" required placeholder="e.g. Hospital Address">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label class="form-label">Contact Number</label>
+                                    <input type="tel" id="ePhone" class="form-control" required placeholder="Emergency Mobile Number">
+                                </div>
+                                <button type="submit" class="btn" style="background: var(--emergency); color: white; width: 100%; margin-top: 5px;">
+                                    <i class="fa-solid fa-bullhorn"></i> Broadcast Emergency Request
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div id="emergencyBoardTitle" class="emergency-section-title hidden" style="color: var(--emergency)">
+                        <span class="emergency-blink-light"></span> LIVE EMERGENCY BLOOD REQUESTS (CRITICAL)
+                    </div>
+                    <div id="emergencyFeed" class="donor-grid"></div>
+
+                    <div id="searchBadgeStripContainer"></div>
+
+                    <div class="emergency-section-title">
+                        <i class="fa-solid fa-users"></i> VERIFIED REGISTERED DONORS
+                    </div>
+
+                    <div id="radarScanContainer" class="hidden" style="margin-bottom: 20px;">
+                        <div class="green-search-loader">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                            <h4 style="color: var(--success); font-weight: 700;">Scanning Area Database Matrix...</h4>
+                            <p style="font-size: 0.8rem; color: #4b5563;">Looking up matching heroes in select location</p>
+                        </div>
+                    </div>
+
+                    <div id="donorListFeed" class="donor-grid"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
